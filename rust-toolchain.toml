@@ -1,6 +1,6 @@
 # The one place the Rust version is set. rustup (locally and in CI) reads it.
 [toolchain]
-channel = "1.99.1"
+channel = "1.100.1"
 components = ["clippy", "rustfmt"]
 # Static release builds (packages and the container image); WebAssembly plugins (the example
 # plugin, built by the tests).
