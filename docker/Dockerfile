@@ -6,7 +6,7 @@
 #
 # BUILDER_IMAGE: any Debian-based image with rustup; the Rust version comes from
 # rust-toolchain.toml.
-ARG BUILDER_IMAGE=docker.io/library/rust:1.99.1-trixie
+ARG BUILDER_IMAGE=docker.io/library/rust:1.100.1-trixie
 
 FROM ${BUILDER_IMAGE} AS build
 RUN apt-get update \
