@@ -240,10 +240,10 @@ pub async fn serve(router: Router) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// An HTTP client for talking to the panel or API a plugin drives: rustls (ring), a timeout,
+/// An HTTP client for talking to the panel or API a plugin drives: rustls (aws-lc-rs), a timeout,
 /// no redirects followed.
 pub fn http_client(timeout: std::time::Duration) -> anyhow::Result<reqwest::Client> {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     Ok(reqwest::Client::builder()
         .timeout(timeout)
         .redirect(reqwest::redirect::Policy::none())
