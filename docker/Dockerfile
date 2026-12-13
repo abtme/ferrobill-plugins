@@ -17,7 +17,7 @@ COPY . .
 RUN rustup toolchain install \
  && cargo build --release --locked --target x86_64-unknown-linux-musl --workspace --bins \
  && mkdir -p /out \
- && for b in ferrobill-cloudflare ferrobill-directadmin ferrobill-domainnameapi ferrobill-enom ferrobill-gandi ferrobill-hestiacp ferrobill-netearthone ferrobill-nominet ferrobill-plugin-cli; do \
+ && for b in ferrobill-cloudflare ferrobill-directadmin ferrobill-domainnameapi ferrobill-enom ferrobill-gandi ferrobill-hestiacp ferrobill-netearthone ferrobill-nominet ferrobill-porkbun ferrobill-plugin-cli; do \
       install -m 0755 target/x86_64-unknown-linux-musl/release/$b /out/$b; \
     done
 
@@ -73,6 +73,13 @@ LABEL org.opencontainers.image.title="ferrobill-gandi" \
 COPY --from=build /out/ferrobill-gandi /ferrobill-gandi
 COPY --from=build /out/ferrobill-plugin-cli /ferrobill-plugin-cli
 ENTRYPOINT ["/ferrobill-gandi"]
+
+FROM base AS porkbun
+LABEL org.opencontainers.image.title="ferrobill-porkbun" \
+      org.opencontainers.image.description="Porkbun registrar plugin for ferrobill"
+COPY --from=build /out/ferrobill-porkbun /ferrobill-porkbun
+COPY --from=build /out/ferrobill-plugin-cli /ferrobill-plugin-cli
+ENTRYPOINT ["/ferrobill-porkbun"]
 
 FROM base AS domainnameapi
 LABEL org.opencontainers.image.title="ferrobill-domainnameapi" \

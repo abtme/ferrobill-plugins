@@ -13,7 +13,7 @@ set -euo pipefail
 
 REGISTRY=registry.abt.me
 BUILDER="$REGISTRY/docker-gen:rust-ci-latest"
-PLUGINS=(directadmin hestiacp nominet enom netearthone gandi domainnameapi cloudflare)
+PLUGINS=(directadmin hestiacp nominet enom netearthone gandi domainnameapi cloudflare porkbun)
 w=$(mktemp -d)
 trap 'rm -rf "$w"; docker logout "$REGISTRY" >/dev/null 2>&1 || true' EXIT
 
